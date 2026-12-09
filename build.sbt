@@ -61,7 +61,7 @@ val plugin = projectMatrix.in(file("plugin"))
     libraryDependencies ++= Seq(
       "org.scoverage" %% "scalac-scoverage-serializer" % "2.5.2",
       Defaults.sbtPluginExtra(
-        "org.scoverage" % "sbt-scoverage" % "2.4.4",
+        "org.scoverage" % "sbt-scoverage" % "2.4.5",
         (pluginCrossBuild / sbtBinaryVersion).value,
         scalaBinaryVersion.value
       ),
