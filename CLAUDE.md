@@ -33,7 +33,7 @@ plain `clean` does not invalidate it. Use `testOnly` to force an actual run.
 ### Two plugins, split by trigger
 
 `ScoverageProjectSummaryPlugin` has `trigger = allRequirements`, so it lands on every JVM project without the user
-opting in. Its `summary` task (package-private) reads `crossTarget / scoverage-data` directly —
+opting in. Its `summary` task (package-private) reads `coverageDataDir / scoverage-data` directly —
 `Serializer.deserialize` plus `IOUtils.invoked(IOUtils.findMeasurementFiles(...))` — and yields
 `Option[ProjectSummary]`, `None` when the data dir is absent.
 
