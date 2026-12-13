@@ -2,8 +2,9 @@ package h8io.sbt.scoverage
 
 import h8io.sbt.scoverage.ScoverageSummaryPlugin.autoImport.*
 import sbt.*
-import sbt.Keys.{baseDirectory, crossTarget, name, thisProjectRef}
-import sbt.plugins.JvmPlugin
+import sbt.Keys.{baseDirectory, name, thisProjectRef}
+import scoverage.ScoverageKeys.coverageDataDir
+import scoverage.ScoverageSbtPlugin
 import scoverage.domain.Constants
 import scoverage.reporter.IOUtils
 import scoverage.serialize.Serializer
@@ -13,7 +14,8 @@ object ScoverageProjectSummaryPlugin extends AutoPlugin {
 
   override def trigger: PluginTrigger = allRequirements
 
-  override def requires: Plugins = JvmPlugin
+  // ScoverageSbtPlugin defines `coverageDataDir`, which `summary` reads, and itself requires JvmPlugin.
+  override def requires: Plugins = ScoverageSbtPlugin
 
   // Threshold defaults live in the global scope rather than in project settings, so that they are the last link of the
   // `project -> ThisBuild -> Global` delegation chain: a module which defines none of them still resolves a value,
@@ -48,7 +50,9 @@ object ScoverageProjectSummaryPlugin extends AutoPlugin {
   override def projectSettings: Seq[Def.Setting[?]] =
     Seq(
       summary := {
-        val dataDir = crossTarget.value / Constants.DataDir
+        // Where scoverage keeps its data is scoverage's decision, not ours: sbt-scoverage 2.4.5 moved it on sbt 2 from
+        // `crossTarget` into the class directory, so that a cached `compile` restores it along with the classes.
+        val dataDir = coverageDataDir.value / Constants.DataDir
         val toSummary = summarize.value
         if (dataDir.exists()) {
           val coverage = Serializer.deserialize(Serializer.coverageFile(dataDir), baseDirectory.value)
