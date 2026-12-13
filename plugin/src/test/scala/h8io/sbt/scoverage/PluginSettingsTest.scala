@@ -4,7 +4,6 @@ import h8io.sbt.scoverage.ScoverageSummaryPlugin.autoImport.*
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 import sbt.*
-import sbt.plugins.JvmPlugin
 import scoverage.ScoverageSbtPlugin
 
 /** The scoping of the settings is what makes a threshold left undefined in a module fall back to `ThisBuild` and then
@@ -14,9 +13,10 @@ class PluginSettingsTest extends AnyFlatSpec with Matchers {
   private def labels(settings: Seq[Def.Setting[?]]) = settings.map(_.key.key.label).toSet
 
   "ScoverageProjectSummaryPlugin" should "be triggered by every JVM project" in {
-    // Otherwise the modules of a build would carry neither the summary task nor the global threshold defaults
+    // Otherwise the modules of a build would carry neither the summary task nor the global threshold defaults. It
+    // requires ScoverageSbtPlugin, which is itself triggered by every JVM project, for `coverageDataDir`
     ScoverageProjectSummaryPlugin.trigger shouldEqual PluginTrigger.AllRequirements
-    ScoverageProjectSummaryPlugin.requires shouldEqual JvmPlugin
+    ScoverageProjectSummaryPlugin.requires shouldEqual ScoverageSbtPlugin
   }
 
   it should "define the thresholds and the minimums globally rather than per project" in {
