@@ -59,7 +59,7 @@ val plugin = projectMatrix.in(file("plugin"))
         case _ => Seq("-deprecation", "-feature", "-unchecked", "-Werror", "-Wunused:all", "-Wvalue-discard")
       }),
     libraryDependencies ++= Seq(
-      "org.scoverage" %% "scalac-scoverage-serializer" % "2.5.2",
+      "org.scoverage" %% "scalac-scoverage-serializer" % "2.5.3",
       Defaults.sbtPluginExtra(
         "org.scoverage" % "sbt-scoverage" % "2.4.5",
         (pluginCrossBuild / sbtBinaryVersion).value,
